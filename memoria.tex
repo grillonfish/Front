@@ -8,6 +8,8 @@
 \usepackage{lmodern} % Scalable font
 \usepackage{microtype}
 \usepackage{placeins}
+\usepackage{float}
+\usepackage{graphicx}
 
 \RequirePackage{booktabs}
 \RequirePackage[table]{xcolor}
@@ -352,12 +354,12 @@
   }
 \makeatother
 
-\newcommand{\nombre}{Nombre del alumno} %%% cambio de comando
+\newcommand{\nombre}{Luis Rojo Sanz} %%% cambio de comando
 
 % Datos de portada
-\title{título del TFG}
+\title{GreenInHouse 2.0 \\ Aplicación móvil para maceta educativa }
 \author{\nombre}
-\tutor{nombre tutor}
+\tutor{Dr. Raúl Marticorena Sánchez \\ D. Yeray Pescador Calleja (Profesor asociado fabricación auditiva UBU) \\ D. Oscar Valverde Escobar (Ingeniero automatización industrial)}
 \date{\today}
 
 \begin{document}
@@ -374,11 +376,11 @@
 
 \noindent\includegraphics[width=\textwidth]{cabecera}\vspace{1cm}
 
-\noindent D. nombre tutor, profesor del departamento de nombre departamento, área de nombre área.
+\noindent D. Raúl Marticorena Sánchez, profesor del departamento de Ingeniería Informática del área de Lenguajes y Sistemas Informáticos.
 
 \noindent Expone:
 
-\noindent Que el alumno D. \nombre, con DNI dni, ha realizado el Trabajo final de Grado en Ingeniería Informática titulado título de TFG. 
+\noindent Que el alumno D. \nombre, con DNI 45576312H, ha realizado el Trabajo Final de Grado en Ingeniería Informática titulado ``GreenInHouse 2.0 Aplicación móvil para maceta educativa''. 
 
 \noindent Y que dicho trabajo ha sido realizado por el alumno bajo la dirección del que suscribe, en virtud de lo cual se autoriza su presentación y defensa.
 
@@ -389,27 +391,27 @@ En Burgos, {\large \today}
 \vfill\vfill\vfill
 
 % Author and supervisor
-\begin{minipage}{0.45\textwidth}
-\begin{flushleft} %\large
-Vº. Bº. del Tutor:\\[2cm]
-D. nombre tutor
-\end{flushleft}
-\end{minipage}
-\hfill
-\begin{minipage}{0.45\textwidth}
-\begin{flushleft} %\large
-Vº. Bº. del co-tutor:\\[2cm]
-D. nombre co-tutor
-\end{flushleft}
-\end{minipage}
-\hfill
+%\begin{minipage}{0.45\textwidth}
+%\begin{flushleft} %\large
+%Vº. Bº. del Tutor:\\[2cm]
+%D. nombre tutor
+%\end{flushleft}
+%\end{minipage}
+%\hfill
+%\begin{minipage}{0.45\textwidth}
+%\begin{flushleft} %\large
+%Vº. Bº. del co-tutor:\\[2cm]
+%D. nombre co-tutor
+%\end{flushleft}
+%\end{minipage}
+%\hfill
 
-\vfill
+%\vfill
 
 % para casos con solo un tutor comentar lo anterior
 % y descomentar lo siguiente
-%Vº. Bº. del Tutor:\\[2cm]
-%D. nombre tutor
+Vº. Bº. del Tutor:\\[2cm]
+Dr. Raúl Marticorena Sánchez
 
 
 \newpage\null\thispagestyle{empty}\newpage
@@ -422,12 +424,18 @@ D. nombre co-tutor
 % Abstract en castellano
 \renewcommand*\abstractname{Resumen}
 \begin{abstract}
-En este primer apartado se hace una \textbf{breve} presentación del tema que se aborda en el proyecto.
+GreenInHouse 2.0 es un proyecto que consiste en el desarrollo de una aplicación móvil orientada a ayudar y educar en el ámbito del cuidado de las plantas. 
+
+Esta aplicación permite monitorizar parámetros ambientales que repercuten directamente en la salud de las plantas en tiempo real, como pueden ser la humedad, luminosidad y temperatura. Esta monitorización es posible, gracias a unos sensores físicos que la maceta lleva integrados y conectados a una Raspberry Pi, a través de la cual los datos llegan a la aplicación.
+
+La aplicación cuenta con múltiples funciones, como la visualización del histórico de datos de cada sensor en gráficos, personalización del idioma, personalización de los gráficos e hitos que se deseen ver, consulta del estado de los sensores y consejos del tipo de planta para su cuidado, entre otros.
+
+El objetivo principal de esta aplicación ha sido facilitar el cuidado de las plantas para el usuario, combinando tecnología, personalización y automatización, sin depender de servicios externos o conexión a Internet. 
 \end{abstract}
 
 \renewcommand*\abstractname{Descriptores}
 \begin{abstract}
-Palabras separadas por comas que identifiquen el contenido del proyecto Ej: servidor web, buscador de vuelos, android \ldots
+Sensores ambientales, cuidado de plantas, aplicación móvil, Raspberry Pi, Flutter, Dart, IoT, monitorización en tiempo real, visualización de datos, Android Studio.
 \end{abstract}
 
 \clearpage
@@ -435,12 +443,18 @@ Palabras separadas por comas que identifiquen el contenido del proyecto Ej: serv
 % Abstract en inglés
 \renewcommand*\abstractname{Abstract}
 \begin{abstract}
-A \textbf{brief} presentation of the topic addressed in the project.
+GreenInHouse 2.0 is a project that consists of the development of a mobile application oriented to the intelligent care of plants.
+
+This application allows to monitor environmental parameters that directly affect the health of plants in real time, such as humidity, brightness and temperature. This monitoring is possible thanks to physical sensors that the pot has integrated and connected to a Raspberry Pi, through which the data reaches the application.
+
+The application has multiple functions, such as the visualization of the historical data of each sensor in graphs, language customization, customization of the graphs and milestones that you want to see, consultation of the status of the sensors and advice on the type of plant for its care, among others.
+
+The main objective of this application has been to facilitate plant care for the user, combining technology, customization and automation, without depending on external services or Internet connection.
 \end{abstract}
 
 \renewcommand*\abstractname{Keywords}
 \begin{abstract}
-keywords separated by commas.
+Environmental sensors, plant care, mobile application, Raspberry Pi, Flutter, Dart, IoT, real-time monitoring, data visualization, Android Studio
 \end{abstract}
 
 \clearpage

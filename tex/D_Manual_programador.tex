@@ -1,8 +1,8 @@
 \apendice{Documentación técnica de programación}
 
 \section{Introducción}
-Este apéndice proporciona una guía detallada sobre la estructura del código del proyecto, las herramientas usadas para el funcionamiento de la aplicación junto con su configuración.
-Se analiza la estructura de directorios que hay en la aplicación, además se incluye un manual del programador en el que se explica cómo instalar y configurar el entorno de desarrollo junto con la ejecución del proyecto.
+Este apéndice proporciona una guía detallada sobre la estructura del código del proyecto y las herramientas usadas para el funcionamiento de la aplicación, junto con su configuración.
+Se analiza la estructura de directorios que hay en la aplicación y, además, se incluye un manual del programador en el que se explica cómo instalar y configurar el entorno de desarrollo junto con la ejecución del proyecto.
 Con este apéndice se intenta que futuros desarrolladores que vayan a modificar o mejorar la aplicación sepan cómo dejar todo instalado y configurado de la mejor forma posible.
 
 \section{Estructura de directorios}
@@ -37,18 +37,31 @@ El proyecto \textbf{GreenInHouse 2.0} sigue una estructura de directorios bien o
 
     \item \textbf{\texttt{api\_service.dart}} – Implementación de las llamadas a la API.
     \item \textbf{\texttt{botones\_inicio.dart}} – Definición de la barra de navegación inferior.
+    
+    \item \textbf{\texttt{consejos\_plantas.dart}} – Consejos de los cuidados óptimos para cada tipo de planta.
+    \item \textbf{\texttt{dialogos\_excepciones.dart}} – Implementación de los mensajes de error al no tener conexión con la maceta.
+    \item \textbf{\texttt{grafica\_humedad.dart}} – Representación de datos de humedad.
+    \item \textbf{\texttt{grafica\_humedad\_ambiente.dart}} – Representación de datos de humedad ambiente.
+    \item \textbf{\texttt{grafica\_luz.dart}} – Representación de datos de luminosidad.
+    \item \textbf{\texttt{grafica\_temperatura.dart}} – Representación de datos de temperatura.
+    \item \textbf{\texttt{hitos.dart}} – Se muestran tanto los hitos diarios como mensuales para que el usuario pueda comprobar su estado.
+    \item \textbf{\texttt{hitos\_diarios.dart}} – Se representan los hitos diarios que el usuario debe tener completados. 
+    \item \textbf{\texttt{hitos\_mensuales.dart}} – Se representan los hitos mensuales que el usuario debe haber completado.
+    \item \textbf{\texttt{imagen\_principal.dart}} – Permite que el usuario pueda seleccionar la foto deseada para la planta creada.    
+    \item \textbf{\texttt{locale\_provider.dart}} - Permite gestionar la configuración del idioma de la aplicación.
     \item \textbf{\texttt{main.dart}} – Punto de entrada principal de la aplicación.
-
-    \item \texttt{\textbf{pantalla\_graficas.dart}} – Pantalla principal con gráficos de sensores.
-    \item \texttt{\textbf{pantalla\_inicio.dart}} – Pantalla inicial de la aplicación.
+    \item \textbf{\texttt{pantalla\_ajustes.dart}} – El usuario modifica la visualización tanto de gráficos como de hitos en función de los que desee.
+    \item \textbf{\texttt{pantalla\_cambio\_idioma.dart}} – Permite que el usuario pueda seleccionar el idioma deseado. 
     \item \texttt{\textbf{pantalla\_comprobacion\_sensores.dart}} – Revisión del estado de sensores.
     \item \texttt{\textbf{pantalla\_creacionplantas.dart}} – Creación de nuevas plantas.
-    \item \texttt{\textbf{pantalla\_modificarplanta.dart}} – Modificación de plantas registradas.
     \item \texttt{\textbf{pantalla\_eliminarplanta.dart}} – Eliminación de plantas registradas.
+    \item \texttt{\textbf{pantalla\_graficas.dart}} – Pantalla principal con gráficos de sensores.
+    \item \texttt{\textbf{pantalla\_inicio.dart}} – Pantalla inicial de la aplicación.
+    \item \texttt{\textbf{pantalla\_modificarplanta.dart}} – Modificación de plantas registradas.
+    \item \texttt{\textbf{planta\_service.dart}} – Usada para guardar eliminar o modificar los datos guardados en el ``SharedPreferenced''.
+    \item \texttt{\textbf{porcentaje\_estado\_planta.dart}} – Se muestra el estado de cuidado de la planta en función de los hitos diarios completados.
 
-    \item \texttt{\textbf{grafica\_humedad.dart}} – Representación de datos de humedad.
-    \item \texttt{\textbf{grafica\_luz.dart}} – Visualización de datos de luminosidad.
-    \item \texttt{\textbf{grafica\_temperatura.dart}} – Evolución de la temperatura.
+    
     \end{itemize}
 
     \item \texttt{\textbf{.gitignore}} – Definición de archivos y carpetas a excluir del repositorio Git.
@@ -72,25 +85,23 @@ Android Studio es el entorno de desarrollo integrado (IDE) oficial que se usa en
 Se puede descargar desde su página oficial \cite{AndroidStudio}.
 
 
-
-
-Al descargar la aplicación y ejecutarla, nos saldrá lo que vemos en la figura \ref{C1} a continuación y le daremos al botón de ``Next''.
-\begin{figure}[H]
+Al descargar la aplicación y ejecutarla, saldrá lo que se ve en la figura \ref{C1} a continuación y habrá que darle al botón de ``Next''.
+\begin{figure}[ht]
     \centering
-    \includegraphics[width=0.8\linewidth]{AndroidStudio1.png}
+    \includegraphics[width=0.7\linewidth]{AndroidStudio1.png}
     \caption{Primer paso de la instalación de Android Studio.}
     \label{C1}
 \end{figure}
 
-Tras esto nos saldrá la ventana \ref{C2} en la que dejaremos lo que viene por defecto y le volveremos a dar a ``Next''.
+Tras esto saldrá la ventana \ref{C2} en la que se dejará lo que viene por defecto y habrá que volver a dar a ``Next''.
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\linewidth]{AndroidStudio2.png}
+    \includegraphics[width=0.7\linewidth]{AndroidStudio2.png}
     \caption{Segundo paso de la instalación de Android Studio.}
     \label{C2}
 \end{figure}
 
-Por último, decidiremos la ruta donde instalar la aplicación, como se puede ver en la figura \ref{C3} y le daremos a ``Next'' para que instale la aplicación en la ruta seleccionada.
+Por último, se decidirá la ruta donde instalar la aplicación, como se puede ver en la figura \ref{C3} y habrá que darle a ``Next'' para que se instale la aplicación en la ruta seleccionada.
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\linewidth]{AndroidStudio3.png}
@@ -98,8 +109,8 @@ Por último, decidiremos la ruta donde instalar la aplicación, como se puede ve
     \label{C3}
 \end{figure}
 
-Tras instalar Android Studio, vamos a pasar a la configuración de las herramientas instalando tanto Flutter como Dart.
-Esto se hace entrando en la pestaña de ajustes y en Plugins, como vemos en la figura\ref{C4}.
+Tras instalar Android Studio, se va a pasar a la configuración de las herramientas instalando tanto Flutter como Dart.
+Esto se hace entrando en la pestaña de ajustes y en Plugins, como se ve en la figura \ref{C4}.
 
 \begin{figure}[H]
     \centering
@@ -109,7 +120,7 @@ Esto se hace entrando en la pestaña de ajustes y en Plugins, como vemos en la f
 \end{figure}
 
 
-El siguiente paso es la configuración de SDK en el Android Studio. Esto se hace accediendo a ajustes y allí desde Languages \& Frameworks como vemos en la figura \ref{C5}.
+El siguiente paso es la configuración de SDK en el Android Studio. Esto se hace accediendo a ajustes y allí desde Languages \& Frameworks como se ve en la figura \ref{C5}.
 
 \begin{figure}[H]
     \centering
@@ -119,7 +130,7 @@ El siguiente paso es la configuración de SDK en el Android Studio. Esto se hace
 \end{figure}
 
 
-Por último, vamos a instalar unas herramientas en SDK Tools que vienen a la derecha de la de SDK Platforms, como vemos en la figura \ref{C6}, necesarias para el buen funcionamiento de la herramienta.
+Por último, habrá que instalar unas herramientas en SDK Tools que vienen a la derecha de la de SDK Platforms, como se ve en la figura \ref{C6}, necesarias para el buen funcionamiento de la herramienta.
 
 \begin{figure}[H]
     \centering
@@ -129,7 +140,7 @@ Por último, vamos a instalar unas herramientas en SDK Tools que vienen a la der
 \end{figure}
 
 \subsection{\textbf{Instalación de Flutter}}
-Para la instalación de Flutter tendremos que ir a su página web \cite{Flutter} y descargarlo. Allí nos preguntarán por nuestro sistema operativo, tras elegirlo nos preguntarán por el tipo de aplicación que queremos ya sea ``Android'' o ``Web'' o ``Desktop''. En este caso, se selecciona ``Windows'' y ``Android''. Tras esto, nos descargaremos el .zip que aparece en la web, como se puede ver en la figura \ref{C7}.
+Para la instalación de Flutter habrá que ir a su página web \cite{Flutter} y descargarlo. Allí preguntarán por nuestro sistema operativo, tras elegirlo preguntarán por el tipo de aplicación que se quiere, ya sea ``Android'' o ``Web'' o ``Desktop''. En este caso, se selecciona ``Windows'' y ``Android''. Tras esto, habrá que descargar el .zip que aparece en la web, como se puede ver en la figura \ref{C7}.
 
 \begin{figure}[H]
     \centering
@@ -138,27 +149,27 @@ Para la instalación de Flutter tendremos que ir a su página web \cite{Flutter}
     \label{C7}
 \end{figure}
 
-A continuación, deberemos descomprimir el .zip y guardar la carpeta en un directorio que elijamos para de esta manera poder añadir en las variables de entorno la ruta del fichero ``\textbackslash bin''.
+A continuación, habrá que descomprimir el .zip y guardar la carpeta en un directorio que se elija para de esta manera poder añadir en las variables de entorno la ruta del fichero \texttt{bin}.
 
-Primero, abriremos la configuración avanzada del sistema desde el buscador de Windows y nos saldrá la pantalla que vemos en la figura \ref{C8}. Daremos al botón que pone ``Variables de entorno'' para continuar.
+Primero, habrá que abrir la configuración avanzada del sistema desde el buscador de Windows y saldrá la pantalla que vemos en la figura \ref{C8}. Habrá que darle al botón que pone ``Variables de entorno'' para continuar.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\linewidth]{Variables_Entorno_1.png}
+    \includegraphics[width=0.7\linewidth]{Variables_Entorno_1.png}
     \caption{Pantalla de configuración avanzada.}
     \label{C8}
 \end{figure}
 
-Seguido, buscaremos la variable que se llame ``Path'' y le daremos al botón de ``Editar'' como vemos en la figura \ref{C9}.
+Seguido, habrá que buscar la variable que se llame ``Path'' y darle al botón de ``Editar'' como se ve en la figura \ref{C9}.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\linewidth]{Variables_Entorno_2.png}
+    \includegraphics[width=0.7\linewidth]{Variables_Entorno_2.png}
     \caption{Pantalla de variables de entorno.}
     \label{C9}
 \end{figure}
 
-Por último, le daremos al botón de ``Nuevo'' y añadiremos la ruta donde se encuentre nuestra carpeta ``\textbackslash bin''. Nos quedará añadido, como se puede ver en la figura \ref{C10} y le daremos a ``Aceptar'' para que se quede guardado.
+Por último, habrá que darle al botón de ``Nuevo'' y añadiremos la ruta donde se encuentre nuestra carpeta ``\textbackslash bin''. Quedará añadido, como se puede ver en la figura \ref{C10} y habrá que darle a ``Aceptar'' para que se quede guardado.
 
 \begin{figure}[H]
     \centering
@@ -167,7 +178,7 @@ Por último, le daremos al botón de ``Nuevo'' y añadiremos la ruta donde se en
     \label{C10}
 \end{figure}
 
-Para comprobar que todo se ha instalado correctamente, abriremos una terminal y, mediante el comando \textit{``flutter doctor''} verificaremos que se ha instalado bien y si falta alguna configuración o dependencia, como podemos ver en la figura \ref{C11}.
+Para comprobar que todo se ha instalado correctamente, habrá que abrir una terminal y, mediante el comando \textit{``flutter doctor''} se verificará que se ha instalado bien y si falta alguna configuración o dependencia, como se ve en la figura \ref{C11}.
 
 \begin{figure}[H]
     \centering
@@ -178,9 +189,10 @@ Para comprobar que todo se ha instalado correctamente, abriremos una terminal y,
 
 \section{Compilación, instalación y ejecución del proyecto}
 
-Para poder probar y utilizar la aplicación de GreenInHouse 2.0 durante su desarrollo ha sido necesario el uso de un emulador. El propio AndroidStudio tiene sus propios emuladores, los cuales puedes descargar y configurar en función de tus intereses de la aplicación.
+Para poder probar y utilizar la aplicación de GreenInHouse 2.0 durante su desarrollo, ha sido necesario el uso de un emulador. El propio AndroidStudio tiene sus propios emuladores, los cuales se pueden descargar y configurar en función de los intereses de la aplicación.
 
-Para poder llevar a cabo la ejecución del programa primero deberemos descargarnos el proyecto mediante el uso del comando:
+Para poder llevar a cabo la ejecución del programa, primero habrá que descargar el proyecto mediante el uso del comando:
+
 \texttt{git clone https://github.com/LuisRojoSanz/GreenInHouse2\_APP.git}
 
 Tras esto se habrá descargado el contenido del repositorio de github y se podrá ejecutar el proyecto.
@@ -194,7 +206,7 @@ Primero se deberá pulsar el botón del ``+'' en \textit{Device Manager} para em
     \label{C12}
 \end{figure}
 
-Una vez se haya pulsado el ``+'' aparecerá la ventana que vemos en la figura \ref{C13} en la que se seleccionará el modelo de emulador deseado y se pulsará el botón ``Next''.
+Una vez se haya pulsado el ``+'' aparecerá la ventana que se ve en la figura \ref{C13} en la que se seleccionará el modelo de emulador deseado y se pulsará el botón ``Next''.
 
 \begin{figure}[H]
     \centering
@@ -203,7 +215,7 @@ Una vez se haya pulsado el ``+'' aparecerá la ventana que vemos en la figura \r
     \label{C13}
 \end{figure}
 
-Tras esto habrá que seleccionar la versión de Android que vemos en la figura \ref{C14} o una superior para el correcto funcionamiento del proyecto y darle al botón de ``Next''
+Tras esto habrá que seleccionar la versión de Android que se ve en la figura \ref{C14} o una superior para el correcto funcionamiento del proyecto y darle al botón de ``Next''
 
 \begin{figure}[H]
     \centering
@@ -212,7 +224,7 @@ Tras esto habrá que seleccionar la versión de Android que vemos en la figura \
     \label{C14}
 \end{figure}
 
-En la pantalla que vemos en la figura \ref{C15} se deberá verificar la configuración del emulador y seleccionar el nombre que se desee. Una vez verificado, se dará al botón de ``Next''.
+En la pantalla que se ve en la figura \ref{C15} se deberá verificar la configuración del emulador y seleccionar el nombre que se desee. Una vez verificado, se dará al botón de ``Next''.
 
 \begin{figure}[H]
     \centering
@@ -263,7 +275,7 @@ Para garantizar que la aplicación GreenInHouse 2.0 funciona de manera correcta,
         \item \textbf{Adaptabilidad:} Se han hecho pruebas para comprobar que usando teléfonos móviles de diferentes resoluciones la interfaz se adapta de manera correcta.
     \end{enumerate}
 \subsection{Pruebas de robustez:}
-Se han hecho también pruebas simulando fallos para ver cómo reaccionaba la aplicación. Este tipo de pruebas han sido, por ejemplo:
+Se han hecho también pruebas simulando fallos para ver cómo reaccionaba la aplicación. Este tipo de pruebas ha sido, por ejemplo:
     \begin{enumerate}
         \item \textbf{Sin conexión a internet:} Se han hecho pruebas pruebas para ver cómo reaccionaba la aplicación en caso de que no hubiera conexión a internet y por tanto no se pudiera comunicar la aplicación con la API. Se ha observado que la aplicación sigue funcionando solo que no ofrece dichos servicios que necesitan de los datos de la base de datos.
         \item \textbf{Plantas con el mismo nombre:} Se han hecho pruebas intentando crear una planta con el mismo nombre que otra ya existente. Al intentar esta prueba la aplicación ha dado error debido a la existencia de una planta con ese mismo nombre.

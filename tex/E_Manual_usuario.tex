@@ -1,11 +1,334 @@
 \apendice{Documentación de usuario}
 
 \section{Introducción}
+Esta sección va a proporcionar la información necesaria para que el usuario sepa cómo instalar y utilizar la aplicación de manera correcta. El objetivo es que cualquier persona, independientemente de su nivel técnico, sepa usar todas las funcionalidades de la misma. 
 
 \section{Requisitos de usuarios}
+Para poder usar la aplicación de manera correcta y que no haya ningún problema, se recomienda cumplir con los siguientes requisitos:
+\begin{itemize}
+    \item \textbf{Dispositivo compatible:} el teléfono móvil debe tener Android 7.0 o superior.
+    \item \textbf{Conexión Wi-Fi:} el dispositivo móvil debe conectarse a la misma red Wi-Fi que la maceta para poder tener conexión entre ellos.
+    \item \textbf{Espacio de almacenamiento:} el dispositivo móvil debe contar con al menos 50 MB libres de espacio para poder instalar la aplicación sin problemas.
+    \item \textbf{Permisos del sistema:} la aplicación puede necesitar permisos para acceder tanto a la cámara como a la galería para que el usuario pueda añadir la foto que desee.
+\end{itemize}
+
 
 \section{Instalación}
 
+Actualmente, la aplicación se distribuye mediante un archivo APK, el cual hay que descargar desde el repositorio de GitHub. Para instalar la aplicación, hay que seguir los siguientes pasos:
+
+\subsection{Descargar el archivo APK}
+\begin{itemize}
+    \item \textbf{Paso 1:} acceder al repositorio del proyecto en GitHub desde el ordenador.
+    \item \textbf{Paso 2:} buscar la última \textit{realese} en la sección de \textit{realeses} y descargar el archivo APK. 
+\end{itemize}
+
+\subsection{Transferencia del archivo APK al móvil}
+\begin{itemize}
+    \item \textbf{Paso 3:} conectar el móvil al PC a través de un cable USB y seleccionar el modo transferencia de archivos en el móvil.
+    \item \textbf{Paso 4:} copiar el archivo APK desde el PC en una carpeta del móvil.
+\end{itemize}
+
+\subsection{Permitir instalaciones desde fuentes desconocidas}
+\begin{itemize}
+    \item \textbf{Paso 5:} hay que navegar a la carpeta donde se ha pegado el archivo.
+    \item \textbf{Paso 6:} al intentar abrir el archivo APK se te pedirá permiso para poder instalarlo ya que pone que procede de una fuente desconocida. Hay que aceptarlo y se instalará la aplicación sin problema.
+    \item \textbf{Paso 7:} una vez descargada la aplicación, ya podrás acceder a ella y comenzar a usarla.
+\end{itemize}
+
+\newpage
 \section{Manual del usuario}
 
+En este manual de usuario se van a detallar todas las funcionalidades de la aplicación y cómo el usuario puede interactuar con ellas.
 
+\subsection{Aviso inicial si no hay planta creada}
+
+Nada más acceder a la aplicación tras su descarga, saldrá la interfaz que se ve en la figura \ref{E1}. Este mensaje avisa de que no hay planta activa y que se deberá crear una para poder empezar a usar todas las funcionalidades de la misma.
+
+Este mismo aviso también aparecerá en el momento en que se elimine la planta que tenemos activa.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{img/1_alerta_Sin_Planta.png}
+    \caption{Aviso planta no creada}
+    \label{E1}
+\end{figure}
+
+\subsection{Ventana de opciones}
+
+A continuación, después de pulsar el botón ``Entendido'' en el aviso que aparecía al abrir la aplicación por primera vez, hay que pulsar las tres líneas que vienen en la parte superior izquierda de la pantalla para poder acceder al desplegable de opciones, como se puede ver en la figura \ref{E2} y poder crear la primera planta.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{img/2_Opciones.png}
+    \caption{Ventana de Opciones}
+    \label{E2}
+\end{figure}
+
+
+\subsection{Creación de una planta}
+
+En el desplegable de opciones, si se pulsa el botón que dice ``Crear Planta'', nos llevará a la ventana en la que se puede crear la primera planta, como se ve en la figura \ref{E3}. 
+
+En esta ventana se pedirá seleccionar el tipo de planta que se desea. En este caso se ha elegido el tipo ``Plantilla''. En el segundo paso, se pide seleccionar el nombre de la planta, donde se le ha dado el nombre de ``Documentación''.
+
+Por último, hay que pulsar el botón ``Crear Planta'' para que se cree de manera correcta en la base de datos.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{img/3_Crear_Planta.png}
+    \caption{Crear Planta}
+    \label{E3}
+\end{figure}
+
+\subsection{Modificación de una planta}
+
+En el desplegable de opciones, si se pulsa en el botón que dice ``Modificar Planta'', nos llevará a la ventana en la que se podrá modificar el tipo de planta, como se puede ver en la figura \ref{E4}.
+
+En esta ventana se pedirá seleccionar la planta activa que queramos modificar, que en este caso es la creada previamente llamada ``Documentación''. Solamente podremos cambiar el tipo de la planta, ya que el nombre es la clave primaria de la planta en la base de datos y no se puede modificar. En este caso, se ha seleccionado el nuevo tipo de planta ``Tomatera''. 
+
+Por último, hay que pulsar el botón ``Modificar Planta'' para que estos cambios se realicen de manera correcta en la base de datos.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{img/4_Modificar_Planta.png}
+    \caption{Modificar Planta}
+    \label{E4}
+\end{figure}
+
+\subsection{Eliminación de una planta}
+
+En el desplegable de opciones, si se pulsa en el botón que dice ``Eliminar Planta'', nos llevará a la ventana en la que se podrá eliminar la planta activa que se seleccione, como se puede ver en la figura \ref{E5}.
+
+En esta ventana nos pedirá seleccionar el nombre de la planta que se quiera eliminar. Tras seleccionar el nombre de la planta, hay que darle al botón ``Eliminar Planta'' para que se aplique este cambio en la base de datos y se elimine la planta seleccionada.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{img/5_Eliminar_planta.png}
+    \caption{Eliminar Planta}
+    \label{E5}
+\end{figure}
+
+\subsection{Comprobación de sensores activos}
+
+En el desplegable de opciones, al pulsar sobre el botón ``Comprobación Sensores'', se accede a una pantalla donde el usuario puede consultar el estado de los sensores, como se ve en la figura \ref{E6}.
+
+En cada sensor se puede ver el modelo, el tipo, la zona y la última lectura de los datos.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{img/6_Comprobar_Sensores.png}
+    \caption{Comprobación Sensores}
+    \label{E6}
+\end{figure}
+
+
+\subsection{Cambio de idioma}
+
+En el desplegable de opciones, si se pulsa en el botón que dice ``Idioma'', nos llevará a la ventana en la que se podrá cambiar el idioma de la aplicación, como se puede ver en la figura \ref{E7}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{img/7.0_Cambio_Idioma.png}
+    \caption{Comprobación Sensores}
+    \label{E7}
+\end{figure}
+
+Se ha seleccionado el idioma ``Inglés'' y automáticamente la aplicación ha devuelto al usuario a la pantalla de inicio y se ha cambiado el idioma de toda la aplicación, como se puede ver en la figura \ref{E8}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{img/7.1_Cambio_Idioma.png}
+    \caption{Comprobación Sensores}
+    \label{E8}
+\end{figure}
+
+
+\subsection{Pantalla de inicio}
+
+La pantalla de inicio es la pantalla a la que nos llevará la aplicación al entrar en ella, como vemos en la figura \ref{E9}. 
+En esta pantalla se pueden ver muchos datos, como pueden ser:
+\begin{itemize}
+    \item \textbf{Agregar Imagen:} el usuario desde esta pantalla podrá agregar la imagen que desee de la planta
+    \item \textbf{``Días con vida'':} el usuario podrá ver los días que la planta lleva activa desde que se creó.
+    \item \textbf{Estado de cuidado de la planta:} el usuario podrá ver en la línea de porcentaje el estado de cuidado de la planta. Este cuidado se calcula en función de los hitos diarios que el usuario tenga cumplidos de la planta.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{img/8_Pantalla_Inicio.png}
+    \caption{Pantalla Inicio}
+    \label{E9}
+\end{figure}
+
+
+\subsection{Agregación de una imagen}
+
+Al pulsar en la imagen de la cámara que se ve en la pantalla de inicio, el usuario podrá seleccionar la forma de la que quiere agregar una foto, ya sea tomando la foto usando la cámara o seleccionándola desde la galería, como se puede ver en la figura \ref{E10}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{img/9.0_Añadir_Foto.png}
+    \caption{Agregar Imagen 1}
+    \label{E10}
+\end{figure}
+
+Se ha seleccionado la opción ``Elegir galería'' y nos muestra las imágenes que se pueden seleccionar, como se puede ver en la figura \ref{E11}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{img/9.1_Añadir_Foto.png}
+    \caption{Agregar Imagen 2}
+    \label{E11}
+\end{figure}
+
+Después de seleccionar una de las imágenes, ya se podrá ver en la pantalla inicio como se ve en la figura \ref{E12}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{img/9.2_Añadir_Foto.png}
+    \caption{Agregar Imagen 3}
+    \label{E12}
+\end{figure}
+
+
+\subsection{Consejos de las plantas}
+
+Al pulsar en el botón ``Ver Consejos de Plantas'' se podrán ver los consejos adjuntos al tipo de planta que se ha creado, como se puede ver en la figura \ref{E13}.
+
+Se van a mostrar los consejos divididos dependiendo si son de humedad, luminosidad y temperatura. En cada uno de ellos se mostrará la zona, el tipo de medida usado, el rango en el que debería estar la planta y las horas máximas y mínimas que deberán estar expuestos a los diferentes elementos.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{img/10_Consejos_Plantas.png}
+    \caption{Agregar Imagen 4}
+    \label{E13}
+\end{figure}
+
+\subsection{Pantalla de Gráficos}
+
+Al pulsar en el botón inferior de la pantalla que dice ``Gráficos'' nos llevará a la pantalla de los gráficos, como se ve en la figura \ref{E14}.
+
+En esta pantalla se pueden ver los gráficos de la humedad, humedad ambiente, luminosidad y temperatura en los que se puede ver el histórico de datos en función de cada sensor.
+
+Se puede ver que los gráficos están divididos en tres rangos. El rango verde es el rango óptimo en el que deberán estar los valores para que la planta tenga un cuidado óptimo. Los rangos amarillos son aquellos valores en los que, si está la planta, habría que tener cuidado y observar si habría que aumentar o disminuir el elemento del valor que esté en amarillo.
+El rango rojo sería ya un valor preocupante para la salud de la planta y deberíamos corregirlo en el cuidado cuanto antes.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{img/11_Graficos.png}
+    \caption{Gráficos}
+    \label{E14}
+\end{figure}
+
+
+\subsection{Pantalla de Hitos}
+
+Al pulsar en el botón inferior de la pantalla que dice ``Hitos'' nos llevará a la pantalla de hitos. Dentro de esta pantalla se puede diferenciar entre los hitos diarios y los hitos mensuales.
+
+Los hitos diarios son aquellos que el usuario deberá completar día a día para que la planta tenga un buen cuidado. Estos hitos se van a basar en las necesidades de las plantas, los cuales se comentan en la pantalla de consejos de las plantas, como ya se ha comentado anteriormente.
+
+Estos hitos aparecen en color rojo si no están completados y en verde si sí lo están, como podemos ver en la figura \ref{E15}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{img/12.0_Hitos.png}
+    \caption{Hitos Diarios}
+    \label{E15}
+\end{figure}
+
+Los hitos mensuales son aquellos que deberemos completar cada cierto tiempo, dependiendo de lo configurado por el usuario.
+
+Estos hitos, después de crear la planta, aparecerán en rojo, como se puede ver en la figura \ref{E16}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{img/12.1_Hitos.png}
+    \caption{Hitos Mensuales 1}
+    \label{E16}
+\end{figure}
+
+
+El usuario deberá completarlos pulsando en cada uno de ellos de manera que saltará un \textit{popup} preguntando al usuario si ha completado el cambio de tierra y si ha agregado fertilizante a la planta, como se puede ver en la figura \ref{E17}.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{img/12.2_Hitos.png}
+    \caption{Hitos Mensuales 1}
+    \label{E17}
+\end{figure}
+
+Si el usuario ha hecho el cambio, deberá pulsar el botón ``Sí, la cambié'' y se completará el hito, como se puede ver en la figura \ref{E18}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{img/12.3_Hitos.png}
+    \caption{Hitos Mensuales 3}
+    \label{E18}
+\end{figure}
+
+Una vez completados estos hitos mensuales, no habrá que volver a completarlos hasta el próximo cambio que viene reflejado en la parte de abajo del hito.
+
+
+\subsection{Pantalla de ajustes}
+
+Al pulsar en el botón inferior de la pantalla que dice ``Ajustes'' nos llevará a la pantalla de ajustes. Dentro de esta pantalla, el usuario puede personalizar la visualización de los gráficos y de los hitos a su gusto, como podemos ver en las figuras \ref{E19} y \ref{E20}.
+
+
+\begin{figure}[ht!]
+    \centering
+    \begin{minipage}{0.40\linewidth}
+        \includegraphics[width=\linewidth]{img/13.0_Ajustes.png}
+        \caption{Ajustes 1}
+        \label{E19}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.40\linewidth}
+        \includegraphics[width=\linewidth]{img/13.1_Ajustes.png}
+        \caption{Ajustes 2}
+        \label{E20}
+    \end{minipage}
+\end{figure}
+
+\newpage
+Se han ocultado el gráfico de luz y temperatura y los hitos de humedad del suelo, luz y fertilizante. Además, también se le ha bajado la frecuencia al hito de cambio de tierra, como podemos ver en la imagen \ref{E21}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{img/13.2_Ajustes.png}
+    \caption{Ajustes 3}
+    \label{E21}
+\end{figure}
+
+
+Al acceder de nuevo a la pantalla de hitos se puede ver en la figura \ref{E22} que, efectivamente, los hitos que se han ocultado ya no aparecen. Además, también se observa que el próximo cambio de tierra ha disminuido, tal y como se ha modificado en la pantalla de ajustes.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{img/13.3_Ajustes.png}
+    \caption{Hitos tras cambio en Ajustes}
+    \label{E22}
+\end{figure}
+
+Al acceder a la pantalla de gráficos se puede ver en la figura \ref{E23} que los gráficos que se han ocultado no aparecen.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{img/13.4_Ajustes.png}
+    \caption{Gráficos tras cambio en Ajustes}
+    \label{E23}
+\end{figure}
+
+
+\subsection{Error sin conexión}
+
+En el caso de que haya error al intentar establecer una comunicación con la maceta, saltará la advertencia que se puede ver en la figura \ref{E24}. En ella se comenta que se revise tanto la conexión a la red del usuario como la de la maceta.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{img/14_Error_Conexion.png}
+    \caption{Advertencia cuando no hay conexión}
+    \label{E24}
+\end{figure}

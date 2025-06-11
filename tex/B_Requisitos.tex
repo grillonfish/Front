@@ -4,7 +4,7 @@
 En este apéndice se van a detallar los requisitos esenciales, tanto funcionales como no funcionales, para el desarrollo del proyecto. La definición de requisitos es un paso fundamental, ya que se definen tanto las funcionalidades como las restricciones que el sistema debe cumplir para satisfacer las necesidades del usuario.
 
 \section{Objetivos generales}
-El objetivo principal del proyecto es proporcionar la posibilidad de monitorizar el estado de las plantas mediante distintos sensores que envían los datos a través de una Raspberry Pi.
+El objetivo principal del proyecto es proporcionar la posibilidad de monitorizar el estado de las plantas mediante distintos sensores que envían los datos a través de una Raspberry Pi \cite{Raspberry_Pi}.
 
 Objetivos del proyecto:
     \begin{itemize}
@@ -35,11 +35,11 @@ Los requisitos se van a dividir en función de si son funcionales o no funcional
             \item \textbf{RF-08:} La aplicación deberá permitir al usuario registrar manualmente el cambio de tierra de la planta.
             \item \textbf{RF-09:} La aplicación debe mostrar los hitos agrupados por frecuencia: diarios, semanales, mensuales, etc.
             \item \textbf{RF-10:} La aplicación tiene que mostrar los valores recogidos por los sensores tanto de humedad, como temperatura y luz.
-            \item \textbf{RF-11:} La aplicación tiene que permitir que los usuarios puedan seleccionar los días que echar hacia atrás en el tiempo para visualizar más datos en los gráficos.
+            \item \textbf{RF-11:} La aplicación tiene que permitir a los usuarios visualizar el histórico de datos de los últimos días en las gráficas seleccionados ellos. 
             \item \textbf{RF-12:} La aplicación tiene que mostrar los consejos dados para cada tipo de planta.
             \item \textbf{RF-13:} La aplicación deberá permitir al usuario personalizar la visualización tanto de gráficas como de hitos.
             \item \textbf{RF-14:} La aplicación deberá permitir al usuario personalizar el tiempo de cambio de tierra.
-            \item \textbf{RF-15:} La aplicación debe permitir al usuario personalizar el tiempo de añadir fertilizante.
+            \item \textbf{RF-15:} La aplicación debe permitir al usuario personalizar la frecuencia con la que añadir fertilizante.
             \item \textbf{RF-16:} La aplicación debe permitir al usuario personalizar la imagen de la planta ya sea capturar una con la cámara o seleccionarla desde la galería.
             \item \textbf{RF-17:} La aplicación tiene que mostrar la barra con el porcentaje de cuidado de la planta.
             \item \textbf{RF-18:} La aplicación tiene que mostrar un mensajes de error si no se ha podido realizar una petición a la API.
@@ -49,7 +49,7 @@ Los requisitos se van a dividir en función de si son funcionales o no funcional
         \end{itemize}
     \item \textbf{No Funcionales:}
         \begin{itemize}
-            \item \textbf{RNF-01:} La aplicación debe ser compatible con dispositivos android.
+            \item \textbf{RNF-01:} La aplicación debe ser compatible con dispositivos Android.
             \item \textbf{RNF-02:} La interfaz ha de ser intuitiva para el usuario para que pueda navegar sin problemas por la aplicación.
             \item \textbf{RNF-03:} La aplicación debe adaptarse bien a los diferentes dispositivos desde los que se use sin afectar a la visibilidad de la información.
             \item \textbf{RNF-04:} La base de datos que se vaya a usar debe ser eficiente para almacenar y recuperar datos históricos sin que puedan influir en la velocidad de respuesta de la aplicación.
@@ -60,9 +60,6 @@ Los requisitos se van a dividir en función de si son funcionales o no funcional
 
 
 \section{Especificación de requisitos}
-
-
-Una muestra de cómo podría ser una tabla de casos de uso:
 
 % Caso de Uso 1 -> Crear Planta.
 \begin{table}[p]
@@ -238,7 +235,7 @@ Una muestra de cómo podría ser una tabla de casos de uso:
 		\textbf{Precondición}         &
             \begin{itemize}
                 \item El usuario deberá haber accedido a la aplicación.
-                \item Deberán haber hitos creados.
+                \item Deberá haber hitos creados.
             \end{itemize}
             \\
 		\textbf{Acciones}             &
@@ -277,7 +274,7 @@ Una muestra de cómo podría ser una tabla de casos de uso:
 		\textbf{Precondición}         &
             \begin{itemize}
                 \item El usuario deberá haber accedido a la aplicación.
-                \item Deberán haber hitos creados.
+                \item Deberá haber hitos creados.
             \end{itemize}
             \\
 		\textbf{Acciones}             &
@@ -474,7 +471,7 @@ Una muestra de cómo podría ser una tabla de casos de uso:
 		\textbf{Versión}              & 1.0    \\
 		\textbf{Autor}                & Luis Rojo \\
 		\textbf{Requisitos asociados} & RF-11 \\
-		\textbf{Descripción}          & El usuario podrá seleccionar los días que quiera volver atrás para ver el histórico de datos. \\
+		\textbf{Descripción}          & El usuario podrá seleccionar los días atrás que quiere ver el histórico de datos. \\
 		\textbf{Precondición}         &  El usuario deberá haber accedido a la aplicación \\
 		\textbf{Acciones}             &
 		\begin{enumerate}
@@ -628,7 +625,7 @@ Una muestra de cómo podría ser una tabla de casos de uso:
 		\textbf{Versión}              & 1.0    \\
 		\textbf{Autor}                & Luis Rojo \\
 		\textbf{Requisitos asociados} & RF-15 \\
-		\textbf{Descripción}          & El usuario podrá personalizar la fecha para agregar fertilizante. \\
+		\textbf{Descripción}          & El usuario podrá personalizar la frecuencia con la que agregar fertilizante. \\
 		\textbf{Precondición}         &  El usuario deberá haber accedido a la aplicación \\
 		\textbf{Acciones}             &
 		\begin{enumerate}

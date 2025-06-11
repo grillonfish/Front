@@ -10,13 +10,16 @@ El diseño se ha creado teniendo en cuenta los requisitos funcionales previament
 El diseño de datos de la aplicación se basa en los datos recogidos de la base de datos previamente creada por el autor del primer proyecto GreenInHouse.
 De esta manera, la aplicación puede trabajar tanto con los datos recogidos de los sensores como con los datos almacenados sobre las plantas.
 
-La aplicación no accede directamente a la base de datos, sino que debe comunicarse con ella a través de la API REST, la cual permitirá realizar las llamadas a los diferentes endpoints, ya sea para obtener información de la base de datos como para modificarla. La información de la base de datos también puede ser modificada o eliminada a través de la aplicación mediante diferentes pantallas que sirven para la creación, modificación o eliminación de plantas creadas. 
+La aplicación no accede directamente a la base de datos, sino que debe comunicarse con ella a través de la API REST \cite{API_REST}, la cual permitirá realizar las llamadas a los diferentes \textit{endpoints}, ya sea para obtener información de la base de datos como para modificarla. La información de la base de datos también puede ser modificada o eliminada a través de la aplicación mediante diferentes pantallas que sirven para la creación, modificación o eliminación de plantas creadas.
 
-El diseño del flujo de datos que tiene el proyecto es el siguiente:\ref{D1}:
+La aplicación, además de obtener los datos de la base de datos, también va a guardar sus propios datos de manera persistente, gracias a la ayuda de una herramienta llamada \texttt{SharedPreferences} \cite{SharedPreferences}. Estos datos guardados se usarán para diferentes funciones de la app, como puede ser para recordar el idioma o la fecha de creación de la planta entre otras.
+
+El diseño de datos usado en la app gracias al uso de \texttt{SharedPreferences} se puede ver en la figura \ref{D1}.
+
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\linewidth]{Intercambio_Datos.png}
-    \caption{Diseño de Datos}
+    \includegraphics[width=1\linewidth]{img/DiagramaRelacional.png}
+    \caption{Diagrama Relacional}
     \label{D1}
 \end{figure}
 
@@ -76,6 +79,27 @@ Para que este diseño arquitectónico sea completamente funcional, se va a neces
     \end{enumerate}
 \end{enumerate}
 
+Como el diagrama de clases de toda la aplicación es bastante grande, se ha dividido en dos.
+
+\newpage
+Por una parte, se ha hecho el diagrama de clases de todas las funciones que tiene la aplicación de la pantalla inicio, junto con las de los botones de navegación, como se puede ver en la figura \ref{D2}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{img/DiagramaClases1.png}
+    \caption{Primera parte del diagrama de clases}
+    \label{D2}
+\end{figure}
+
+Separado, se ha hecho el diagrama de clases de todas las opciones de las que dispone la aplicación en el desplegable de la pantalla de inicio, como se puede ver en la figura \ref{D3}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{img/DiagramaClases2.png}
+    \caption{Segunda parte del diagrama de clases}
+    \label{D3}
+\end{figure}
 
 \section{Diseño procedimental}
 A diferencia del diseño de arquitectura que se basaba en conocer la organización de la aplicación, el diseño procedimental se centra en ver cómo se comporta la aplicación durante su ejecución y uso. Va a mostrar la interacción entre el usuario y la aplicación y los resultados de las decisiones tomadas en tiempo de ejecución.
@@ -83,52 +107,31 @@ A diferencia del diseño de arquitectura que se basaba en conocer la organizaci�
 A continuación se verán ejemplos de diseños procedimentales de las diferentes acciones posibles dentro de la aplicación:
 
 \subsection{Creación de una Planta:}
-    \begin{enumerate}
-        \item {El usuario abre la aplicación.}
-        \item {Accede a la pantalla de creación de plantas.}
-        \item {Rellena los campos necesarios y pulsa el botón crear planta.}
-        \item {El sistema valida los campos.}
-        \item {Si son válidos se envía una petición POST a la API y en caso contrario te da error y vuelves al paso 3.}
-        \item {La planta se crea y queda registrada en la base de datos.}
-    \end{enumerate}
 
-\subsection{Consulta de Hitos Diarios:}
-    \begin{enumerate}
-        \item {El usuario abre la aplicación.}
-        \item {Accede a la pantalla de hitos.}
-        \item {Se hace una petición GET a la API para que devuelva tanto los datos recogidos por los sensores como los de los consejos.}
-        \item {El sistema compara los datos recogidos por los sensores con los de los consejos y determina el estado del hito}
-    \end{enumerate}
+Las acciones que se realizan en la creación de una planta se recogen en el diagrama de secuencias \ref{D4}.
+    \begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{img/DiagramaSecuencias1.png}
+    \caption{Diagrama de secuencia de creación de una planta}
+    \label{D4}
+    \end{figure}
     
 \subsection{Consulta de Gráficos:}
-    \begin{enumerate}
-        \item {El usuario abre la aplicación.}
-        \item {Accede a la pantalla de gráficos.}
-        \item {Se hace una petición GET a la API para que devuelva tanto los datos recogidos por los sensores como los de los consejos.}
-        \item {El sistema compara los datos recogidos por los sensores con los de los consejos y determina el estado del gráfico}
-    \end{enumerate}
+
+Las acciones que se realizan al consultar el histórico de datos en las gráficas se recogen en el diagrama de secuencias \ref{D5}.
+    \begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{img/DiagramaSecuencias2.png}
+    \caption{Diagrama de secuencia de visualización de gráficas}
+    \label{D5}
+    \end{figure}
     
 \subsection{Consulta de Sensores:}
-    \begin{enumerate}
-        \item {El usuario abre la aplicación.}
-        \item {Accede a la pantalla de comprobar sensores.}
-        \item {Se hace una petición GET a la API para que devuelva el estado de los sensores}
-    \end{enumerate}
-\subsection{Modificación de una Planta:}
-    \begin{enumerate}
-        \item {El usuario abre la aplicación.}
-        \item {Accede a la pantalla de modificar planta.}
-        \item {Selecciona el tipo de planta y el nombre de la planta a modificar.}
-        \item {El sistema valida los campos.}
-        \item {Si son válidos se envía una petición PUT a la API y en caso contrario te da error y vuelves al paso 3.}
-        \item {La planta se modifica y queda registrada en la base de datos.}
-    \end{enumerate}
-\subsection{Eliminación de una Planta:}
-    \begin{enumerate}
-        \item {El usuario abre la aplicación.}
-        \item {Accede a la pantalla de eliminar planta.}
-        \item {Selecciona la planta a eliminar y pulsa el botón eliminar planta.}
-        \item {El sistema valida los campos.}
-        \item {Si son válidos se envía una petición DELETE a la API y en caso contrario te da error y vuelves al paso 3.}
-        \item {La planta se elimina de plantas activas en la base de datos y se registra como planta marchita.}
-    \end{enumerate}
+
+Las acciones que se realizan al consultar el estado de los sensores se recogen en el diagrama de secuencias \ref{D6}.
+    \begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{img/DiagramaSecuencias3.png}
+    \caption{Diagrama de secuencia de comprobación del estado de los sensores}
+    \label{D6}
+    \end{figure}

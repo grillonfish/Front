@@ -1,4 +1,60 @@
 \capitulo{7}{Conclusiones y Líneas de trabajo futuras}
 
-Todo proyecto debe incluir las conclusiones que se derivan de su desarrollo. Éstas pueden ser de diferente índole, dependiendo de la tipología del proyecto, pero normalmente van a estar presentes un conjunto de conclusiones relacionadas con los resultados del proyecto y un conjunto de conclusiones técnicas. 
-Además, resulta muy útil realizar un informe crítico indicando cómo se puede mejorar el proyecto, o cómo se puede continuar trabajando en la línea del proyecto realizado. 
+\section{Conclusiones generales}
+
+El desarrollo de GreenInHouse 2.0 ha demostrado que es posible la creación de una aplicación robusta y funcional, capaz de ayudar en el cuidado de las plantas a través de la automatización de la recogida de los datos gracias a los sensores y mostrándoselos al usuario de una manera muy intuitiva. 
+
+Dejando a un lado lo técnico, la aplicación se ha enfocado en ser útil y amigable para el usuario. Gracias a tener una interfaz muy visual, los recordatorios y poder ver la evolución de la planta, se intenta que el usuario pueda sentirse motivado e involucrado en el cuidado. En un futuro se añadirá una función en la que se puntuará a los usuarios en función del cuidado de sus plantas. De esta manera, el usuario aún estará más involucrado y motivado en el cuidado de su planta.
+
+Además, se ha conseguido un proyecto que trabaja únicamente en la red local, lo que se traduce en tener mayor privacidad y seguridad.
+
+Desde un punto de vista funcional, se puede decir que la aplicación cumple con todos los objetivos que se plantearon desde un principio:
+\begin{itemize}
+    \item \textbf{Creación y gestión de plantas.}
+    \item \textbf{Comprobación del estado de los sensores.}
+    \item \textbf{Internacionalización.}
+    \item \textbf{Posibilidad de editar la foto de la planta}
+    \item \textbf{Visualización de los gráficos de evolución.}
+    \item \textbf{Visualización de los hitos.}
+    \item \textbf{Comprobación de los consejos en función del tipo de planta.}
+    \item \textbf{Personalización de la visualización de los gráficos e hitos.}
+\end{itemize}
+
+\section{Conclusiones técnicas}
+
+Tanto a nivel técnico como personal, se han logrado diversas metas que han ayudado al aprendizaje y desarrollo de la aplicación:
+\begin{itemize}
+    \item \textbf{Comunicación con la API:} se ha logrado realizar la comunicación con la API REST pudiendo realizar distintas peticiones para trabajar con los datos de la base de datos.
+    \item \textbf{Tratamiento de errores:} se ha logrado una aplicación más robusta gracias a forzar el salto de errores en situaciones como cuando no hay conexión entre la aplicación y la maceta.
+    \item \textbf{Persistencia de datos:} se ha logrado la persistencia de ciertos datos en la aplicación, gracias al uso de la herramienta \texttt{SharedPreferences} para guardar datos como, el día de creación de la planta o el idioma seleccionado.
+    \item \textbf{Cambio de idioma:} se ha logrado poder cambiar la aplicación de idioma sin tener que reiniciar la misma.
+\end{itemize}
+
+
+\section{Conclusiones personales}
+
+A nivel personal, el desarrollo de este proyecto ha resultado un gran reto debido al uso de tecnologías y herramientas con las que nunca antes había trabajado, como pueden ser Flutter o Dart. Esta situación me ha obligado a investigar día a día soluciones a los diferentes problemas que se me iban planteando según continuaba con el desarrollo de la aplicación. 
+
+En definitiva, GreenInHouse 2.0 ha sido una gran oportunidad para consolidar muchos conocimientos técnicos, desde el desarrollo de una aplicación móvil hasta la integración con una Raspberry Pi. Gracias a esto, he ganado y mejorado habilidades clave que me ayudarán en futuros proyectos.
+
+
+\section{Líneas de trabajo futuras}
+
+Aunque GreenInHouse 2.0 es una aplicación funcional y bastante completa, siempre existen múltiples mejoras que se pueden implementar para seguir mejorando la aplicación. Entre estas mejoras tenemos:
+
+\begin{itemize}
+    \item \textbf{Ejecución en servidores externos:} actualmente, el sistema funciona a través de la red local. Sin embargo, en un futuro se podrían migrar los datos de todas las planta que el usuario haya cuidado a un servidor externo. El usuario podrá acceder para ver el histórico de los datos de cualquiera de las plantas que haya tenido. Además esos datos en el servidor podrán servir para futuras implementaciones como puede ser la gamificación.
+
+    Aunque los datos se migraran a un servidor externo para tener la posibilidad de usarlos para nuevas funcionalidades, la conexión se seguiría haciendo a través de la red local por lo que la conexión seguiría siendo igual de seguro y privada
+    \item \textbf{Gamificación mediante \texttt{checklist} y puntos:} se podría implementar un sistema de listas de tareas para cada planta en la que cada hito que se complete otorgue ciertos puntos. Los puntos conseguidos por completar los hitos podrían usarse para la creación de un ranking entre usuarios. De esta manera se fomentaría la competitividad por ver quien cuida mejor la planta e incentivando que los usuarios estén más pendientes de las mismas.
+    \item \textbf{Compatibilidad con más sensores:} actualmente, solo están contemplados los sensores de humedad, temperatura y luminosidad. En un futuro se podrían agregar más sensores como pueden ser, sensores para el control del pH de la tierra o el CO$2$ entre otros.
+    \item \textbf{Adición de sensores por parte del usuario:} se podría permitir que los usuarios pudieran agregar más sensores ya sean de humedad, temperatura o luminosidad para poder obtener resultados aún menos variables, ya que cuantos más sensores tenga la maceta más precisa será la medición.
+    \item \textbf{Interfaz web complementaria:} para poder visualizar los históricos de cada una de las plantas que haya tenido el usuario, sería preciso la creación de una web, en la que el usuario pudiera ver el histórico completo con todas las mediciones de cualquiera de las plantas que haya tenido, para así poder comparar valores con la planta que tenga actualmente.
+
+    Esta funcionalidad también se podría implementar en la propia aplicación móvil mediante una sección de históricos. Esta sección permitiría un menor detalle que en la interfaz web en análisis más extensos.
+    \item \textbf{Personalización de los colores:} mediante la implementación de esta personalización, se pretende que el usuario pueda cambiar el color de toda la aplicación, mediante la elección de paletas de colores predefinidas o creadas por el propio usuario, mejorando así su experiencia en la aplicación.
+\end{itemize}
+
+
+
+

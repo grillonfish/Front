@@ -1,7 +1,89 @@
 \capitulo{5}{Aspectos relevantes del desarrollo del proyecto}
 
-Este apartado pretende recoger los aspectos más interesantes del desarrollo del proyecto, comentados por los autores del mismo.
-Debe incluir desde la exposición del ciclo de vida utilizado, hasta los detalles de mayor relevancia de las fases de análisis, diseño e implementación.
-Se busca que no sea una mera operación de copiar y pegar diagramas y extractos del código fuente, sino que realmente se justifiquen los caminos de solución que se han tomado, especialmente aquellos que no sean triviales.
-Puede ser el lugar más adecuado para documentar los aspectos más interesantes del diseño y de la implementación, con un mayor hincapié en aspectos tales como el tipo de arquitectura elegido, los índices de las tablas de la base de datos, normalización y desnormalización, distribución en ficheros3, reglas de negocio dentro de las bases de datos (EDVHV GH GDWRV DFWLYDV), aspectos de desarrollo relacionados con el WWW...
-Este apartado, debe convertirse en el resumen de la experiencia práctica del proyecto, y por sí mismo justifica que la memoria se convierta en un documento útil, fuente de referencia para los autores, los tutores y futuros alumnos.
+\section{Ciclo de vida del proyecto}
+Se ha seguido un ciclo de vida iterativo e incremental, en el que, tras un período de unas dos semanas, se tenía una reunión para exponer dichos cambios. Gracias al uso de este tipo de ciclo, se ha podido ir desarrollando el proyecto en fases cortas.  
+
+Cada fase dependía de lo visto en la reunión y de las mejoras que se creían oportunas, por ejemplo, realizar mejoras en la visualización de las gráficas o empezar a hacer la pantalla de ajustes. 
+
+Que se evaluara el proyecto en cada reunión y se comentaran las mejoras a implementar facilitó:
+\begin{itemize}
+    \item \textbf{Enseñar versiones funcionales de la aplicación con frecuencia.}
+    \item \textbf{Recibir \textit{feedback} en las reuniones:} que permitió detectar más rápido los errores a corregir.
+    \item \textbf{La implementación de nuevos requisitos funcionales y casos de uso:} debido a que en cada reunión se iban proponiendo nuevas funcionalidades a implementar en la aplicación por lo que fue muy útil para el desarrollo de los requisitos y casos de uso.
+\end{itemize}
+
+Este tipo de ciclo de vida permitió que se gestionara mejor el tiempo tanto en el desarrollo de la aplicación como en la documentación del proyecto, al tener unos objetivos por cada reunión bien marcados.
+
+\section{Análisis del sistema}
+En esta fase se han identificado los diferentes requisitos tanto funcionales como no funcionales del sistema. Estos requisitos se han basado en las diferentes funcionalidades que ofrece la aplicación y en las necesidades del usuario. 
+
+Las primeras ideas que se tuvieron sobre la interfaz de usuario se desarrollaron en una herramienta llamada ``Pencil'' \cite{Pencil}. Es una aplicación de código abierto para la creación de prototipos. Gracias a esta aplicación, se diseñaron unos \textit{mockups} de las primeras pantallas en las que se pensó que podría tener la aplicación, como la pantalla de inicio o la de gráficas.
+
+Este diseño tan temprano de la aplicación permitió:
+\begin{itemize}
+    \item \textbf{Tener una idea de como sería la interfaz de la aplicación antes del desarrollo.}
+    \item \textbf{Recibir \textit{feedback} por parte del tutor antes del desarrollo.}
+    \item \textbf{Detectar posibles fallos que se pudieran producir durante el desarrollo.}
+\end{itemize}
+
+En la figura \ref{mockupPencil} se muestra el primer diseño que se hizo de la pantalla de inicio con ``Pencil''.
+\newpage
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{img/Pantalla_inicio_pencil.png}
+    \caption{\textit{Mockup} de la pantalla de inicio creada en Pencil.}
+    \label{mockupPencil}
+\end{figure}
+
+
+\section{Decisiones de diseño clave}
+\begin{itemize}
+    \item \textbf{Diseño modular} 
+    Durante el desarrollo del proyecto, la aplicación se organizó en ficheros en función de su funcionalidad. De esta forma cada funcionalidad está dentro de su propio archivo y es más fácil su sostenibilidad y escalabilidad. 
+    \item \textbf{Diseño visual} 
+    Se diseñó una interfaz pensando en la facilidad de uso por parte del usuario. Ha sido prioritario el uso de botones grandes, textos descriptivos e iconos claros.
+    \item \textbf{Internacionalización}
+    Se ha implementado en la aplicación el cambio de idioma mediante el uso de la librería \texttt{intl} de Flutter. Este aspecto hace que la aplicación pueda llegar a un mayor público escalando el producto de manera internacional.
+\end{itemize}
+
+\section{Infraestructura del sistema y red local}
+
+Aunque este proyecto se ha basado en el desarrollo de una aplicación que se ejecuta en dispositivos móviles, gran parte de la funcionalidad de la aplicación va a depender de una Raspberry Pi. Esta Raspberry Pi se va a encargar de ejecutar una API REST desarrollada en el TFG GreenInHouse creada por Óscar Valverde. Ésta va a exponer los datos provenientes de los sensores instalados en la maceta inteligente mediante unos \textit{endpoints} en formato JSON.
+
+La arquitectura usada permite que la aplicación consulte en tiempo real los valores de humedad, luminosidad y temperatura gracias a la comunicación entre la maceta inteligente y la aplicación, a través de la red Wi-Fi local del usuario.
+
+Esta arquitectura tiene varias ventajas:
+\begin{itemize}
+    \item \textbf{Privacidad y seguridad:} debido a que los datos no se almacenan en servidores externos ni salen de la red local del usuario. 
+    \item \textbf{Eficiencia:} las consultas son más rápidas al no depender de servidores externos.
+    \item \textbf{Robustez:} la aplicación va a ser usable aunque no haya conexión entre la aplicación y la maceta inteligente, pero con una funcionalidad muy limitada, ya que no se van a poder consultar los datos.
+    \item \textbf{Escalabilidad:} escalable para su uso en otro tipo de dispositivos sin cambiar la lógica de comunicación.
+\end{itemize}
+
+Al usar este tipo de diseño se ha evitado el uso de la nube o servidores externos, ahorrando así esos costes.
+
+\section{Persistencia y preferencias del usuario}
+
+En la aplicación se optó por el uso de una herramienta llamada ``SharedPreferences'' en vez de crear una base de datos en local, ya que no se necesitan almacenar muchos datos. Esta herramienta se usa para guardar de manera sencilla pares clave-valor de forma persistente en el dispositivo.
+
+El uso de esta herramienta permite guardar de manera persistente todas las preferencias del usuario. Entre estas preferencias están:
+
+\begin{itemize}
+    \item \textbf{Nombre de la planta:} para trabajar con el en las peticiones a la API.
+    \item \textbf{Fecha de plantación:} para poder mostrar los días que lleva la planta con vida.
+    \item \textbf{Frecuencias personalizadas:} como pueden ser la frecuencia del cambio de tierra y la frecuencia con la que añadir fertilizante.
+    \item \textbf{Imagen de la planta:} se guarda la ruta de la imagen de la planta seleccionada.
+    \item \textbf{Idioma seleccionado:} para que al iniciar la aplicación inicie en el idioma que ha seleccionado el usuario.
+    \item \textbf{Gráficas e Hitos que el usuario desea visualizar:} desde la pantalla de ajustes el usuario puede decidir que gráficas e hitos quiere ver y esto se guarda de manera persistente también.
+\end{itemize}
+
+Esta solución se ajusta a las necesidades de la aplicación de manera muy sencilla, tanto a la hora de guardar dichos datos como a la hora de acceder a ellos.
+
+
+
+
+
+
+
+

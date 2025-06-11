@@ -8,7 +8,7 @@ Durante el desarrollo del proyecto se ha seguido una metodología que ha permiti
 Las metodologías tradicionales, como puede ser la metodología de \textit{Waterfall}, se basan en un desarrollo secuencial en el que para pasar a otra fase primero se tiene que haber completado la anterior. En cambio, las metodologías ágiles se centran en un desarrollo iterativo e incremental, en el que se pueden realizar entregas parciales y recibir retroalimentación de las mismas para poder ir mejorándolas a largo plazo.
 
 \begin{itemize}
-    \item \textbf{Metodología usada:} Se ha optado por usar una metodología ágil inspirada en Scrum. EL trabajo se ha dividido en ``sprints'' de dos semanas, en los que se planificaban unos objetivos al final de la reunión y en la siguiente se ponía en común esos avances para poder recibir retroalimentación y mejorar algunas cosas que no estuvieran del todo correctas.
+    \item \textbf{Metodología usada:} se ha optado por usar una metodología ágil inspirada en Scrum. El trabajo se ha dividido en ``sprints'' de dos semanas, en los que se planificaban unos objetivos al final de la reunión y en la siguiente se ponía en común esos avances para poder recibir retroalimentación y mejorar algunas cosas que no estuvieran del todo correctas.
     
     Cada sprint ha seguido los siguientes pasos:
     \begin{itemize}
@@ -20,7 +20,7 @@ Las metodologías tradicionales, como puede ser la metodología de \textit{Water
 
     Este enfoque ha permitido tener un control del correcto avance del proyecto, gracias a la buena organización de esta metodología utilizada.
 
-    \item \textbf{Metodología alternativa:} Como alternativa, se valoró la metodología tradicional en cascada, en la que se realiza toda la planificación del proyecto desde un principio. Esta metodología no se adapta bien al tipo de proyecto desarrollado, ya que no permite modificar decisiones ni implementar nuevas funcionalidades, por lo que es poco flexible.
+    \item \textbf{Metodología alternativa:} como alternativa, se valoró la metodología tradicional en cascada, en la que se realiza toda la planificación del proyecto desde un principio. Esta metodología no se adapta bien al tipo de proyecto desarrollado, ya que no permite modificar decisiones ni implementar nuevas funcionalidades, por lo que es poco flexible.
 
     Por tanto, la elección de la metodología ágil ha sido la más óptima para que el proyecto se gestionara mejor y fuera más flexible.
 \end{itemize}
@@ -31,58 +31,102 @@ Las metodologías tradicionales, como puede ser la metodología de \textit{Water
 Durante el desarrollo de este proyecto se han usado diferentes herramientas que han ayudado tanto a la construcción del código, como al diseño de interfaces y depuración, entre otros. La elección de estas herramientas se ha llevado a cabo teniendo en cuenta la compatibilidad entre las mismas y lo óptimas que son para este tipo de proyecto en concreto. 
 
 \begin{itemize}
-    \item \textbf{Android Studio:} ha sido el entorno de desarrollo principal usado para el desarrollo del proyecto. Se trata del IDE oficial para desarrollo Android, el cual está basado en IntelliJ IDEA, y tiene soporte nativo tanto para Flutter como para Dart gracias a sus extensiones oficiales.
-    Unas de las principales funcionalidades usadas son:
+    \item \textbf{Android Studio:} \cite{Android_Studio} es el entorno de desarrollo integrado (IDE) oficial para el desarrollo de aplicaciones Android, creado por Google y basado en IntelliJ IDEA. En un principio fue diseñado para desarrollar aplicaciones tanto en Java como en Kotlin, aunque a día de hoy al ser compatible con Flutter y Dart gracias a los ``plugings'' oficiales es uno de los mejores entornos a la hora de trabajar con este framework.
+
+    Unas de los principales herramientas usados en el desarrollo de la aplicación relacionados con AndroidStudio son:
+    
     \begin{itemize}
-        \item {Editor de código con autocompletado y sugerencias inteligentes (IntelliSense)}
-        \item {Herramientas de análisis de rendimiento las cuales pueden detectar si se producen cuellos de botella o procesos costosos.}
-        \item {Sistema para poder emular dispositivos Android y poder probar así las aplicaciones en diferentes versiones y tamaños de pantalla.}
-        \item  {Gestor de dependencias y paquetes integrado con pubspec.yaml.}
+        \item \textbf{Editor de código con IntelliSense:} gracias al autocompletado inteligente de este entorno se puede escribir código de manera más eficiente, detectando errores sintácticos y dando sugerencias sobre dichos errores ayudando a identificarlos antes de la compilación. Esto ha hecho que se reduzca el número de fallos en tiempo de ejecución.
+    
+        \item \textbf{Depuración y emulación de dispositivos:} gracias al emulador que Android tiene integrado se  pueden descargar distintos tipos de dispositivos con distintas versiones de Android para comprobar la correcta visualización y ejecución de la aplicación. Las herramientas de depuración de código también son clave para poder resolver con mayor facilidad los errores tanto lógicos como los de diseño. 
+    
+        \item \textbf{Integración con Flutter y Dart:} este entorno cuenta con ``plugings'' oficiales que permiten trabajar con Flutter de manera nativa. Esto incluye:
+        \begin{itemize}
+            \item {Creación automática de nuevos proyectos.}
+            \item {Ejecución eficiente de la aplicación tanto en emulador como en cualquier dispositivo.}
+            \item {Soporte para ``Hot Reload''.}
+        \end{itemize}
+    
+        \item {Control de versiones (Git):} AndroidStudio también tiene integración con GitHub. Gracias a esto, es más fácil poder realizar ``commits'' y ``push'' directamente desde el entorno, sin tener que descargar los documentos y tener que actualizarlos a mano en GitHub.
     \end{itemize}
-    \item \textbf{Entorno alternativo:} Visual Studio Code es un editor de texto muy popular y compatible con Flutter a través de extensiones. Este entorno consume menos recursos, por lo que es más rápido, pero tiene limitaciones con ciertas herramientas visuales. Android Studio es una opción más completa, ya que presenta emuladores y herramientas gráficas como son los ``widgets''.
+    \item \textbf{Entorno alternativo:} Visual Studio Code \cite{Visual_Studio_Code} es un editor de texto muy popular y compatible con Flutter a través de extensiones. Este entorno consume menos recursos, por lo que es más rápido, pero tiene limitaciones con ciertas herramientas visuales. Android Studio es una opción más completa, ya que presenta emuladores y herramientas gráficas como son los ``widgets''.
 
-
-    \item \textbf{Dart:} es un lenguaje de programación moderno, desarrollado por Google, orientado a objetos y con una sintaxis clara. Este lenguaje es la base sobre el cual se construye Flutter. Su uso ha sido primordial en este proyecto, ya que se ha empleado para comunicaciones con otros dispositivos, como para crear la lógica o la interfaz.
+    \item \textbf{Dart:} \cite{Dart} es un lenguaje de programación moderno, desarrollado por Google, orientado a objetos y con una sintaxis clara. Este lenguaje es la base sobre la cual se construye Flutter. Su uso ha sido primordial en este proyecto, ya que se ha empleado para comunicaciones con otros dispositivos, así como para crear la lógica o la interfaz.
     
     Unas características destacadas de Dart son:
     \begin{itemize}
-        \item \textbf{Compilación Ahead-of-Time (AOT):} permite que el código se compile antes de su ejecución, lo que mejora el rendimiento de la app en dispositivos móviles.
-        \item \textbf{Programación asíncrona:} Facilita la gestión de tareas que puedan llevar mucho tiempo como las peticiones a la API, sin que se bloquee la interfaz del usuario.
-        \item \textbf{``Null safety'':} es una característica moderna que obliga a que se controle la posibilidad de que hayan valores nulos. Esto hace que el código sea más seguro y que tenga menos posibilidades de tener errores. 
+        \item \textbf{Compilación Ahead-of-Time (AOT) y Just-inTime (JIT):} \cite{Compilación_AOT_Y_JIT} Dart va a permitir dos tipos de compilaciones:
+        \begin{itemize} 
+            \item {AOT:} Este tipo de compilación se usa en producción para generar código nativo optimizado. De esta manera se van a reducir los tiempos de arranque y también se va a mejorar el rendimiento general de la aplicación.
+            \item {JIT:} Este tipo de compilación permite cargar los cambios de manera instantánea (``hot reload'').
+        \end{itemize}
+        \item \textbf{Programación asíncrona:} \cite{Programación_Asincrona} Dart gestiona tareas como son las llamadas a la API o la lectura de archivos. Esto lo lleva a cabo sin tener que bloquear el hilo principal de la aplicación gracias al uso de elementos nativos, como \texttt{Future}, \texttt{async} y \texttt{await}. Gracias a estos elementos, las interfaces van a funcionar de manera fluida incluso cuando se estén realizando múltiples operaciones en segundo plano.
+        \item \textbf{``Null safety'':} es una característica moderna que obliga a que se controle la posibilidad de que haya valores nulos. Esto hace que el código sea más seguro y que tenga menos posibilidades de tener errores. 
+        \item \textbf{Gestión automática de memoria:} Dart incluye un recolector de basura que se encarga de liberar de manera automática memoria que no se esté usando. Esto evita pérdidas de memoria \textit{memory leaks} y también ayuda a que se mantenga un rendimiento estable en los dispositivos.
+        \item \textbf{Multiplataforma:} Dart se usa principalmente para el desarrollo de aplicaciones móviles, aunque también se puede usar para  desarrollo web, de escritorio y servidores. Esto hace que Dart sea una de las mejores opciones para el desarrollo de aplicaciones.
     \end{itemize}
 
-    \item \textbf{Flutter:} es un framework de desarrollo de interfaces multiplataforma creado por Google. Usa Dart como lenguaje de programación y permite que se puedan crear aplicaciones para Android, iOS, web y escritorio desde el mismo código. Su ventaja frente al resto es que gracias a los ``widgets'' permite personalizar toda la interfaz.
+    \item \textbf{Flutter:} \cite{Flutter} es un \textit{framework} de código abierto de desarrollo de interfaces multiplataforma creado por Google. Permite construir aplicaciones nativas para Android, IOs, web y escritorio desde un único código fuente. 
 
+    Al contrario que otros frameworks que actúan como capas intermedias entre el código del desarrollador y los componentes nativos del sistema operativo, Flutter añade directamente los elementos en pantalla gracias al uso de su motor gráfico (Skia). Esto hace que pueda tener un control total sobre el diseño.
+    
     Los elementos más importantes usados en el proyecto han sido:
     \begin{itemize}
-        \item \textbf{``Widgets'':} Se pueden dividir en:
+        \item \textbf{``Widgets'':} al usar Flutter para la creación de una aplicación, todo se crea mediante el uso de ``widgets'', desde un simple botón hasta la estructura completa de una pantalla. Gracias a esto, proporciona la característica de poder reutilizar elementos y personalizar toda la interfaz. Se pueden dividir en \cite{Widgets}:
         \begin{itemize}
             \item \textbf{StatelessWidget:} usado para elementos que no van a cambiar en el tiempo como puede ser un botón o texto escrito.
             \item \textbf{StatefulWidget:} usado para elementos que varían en el tiempo como pueden ser las gráficas.
         \end{itemize}
 
-        \item {Sistema de navegación entre pantallas:} se ha usado el sistema ``Navigator'' de Flutter para la gestión en los cambios entre pantallas de la aplicación.
+        \item \textbf{Pubspec.yaml:} \cite{Pubspec.yaml} este es el archivo central de configuración de Flutter, en él se van a definir todas las dependencias externas, assets y configuraciones globales. Se ha usado para poder definir todas las librerías usadas, así como los diferentes recursos usados en la interfaz, como pueden ser las imágenes.
 
-        \item \textbf{``Hot Reloado'':} es una herramienta que permite visualizar los cambios en tiempo real sin tener que volver a ejecutar la aplicación para ver si se han aplicado los cambios.
+        \item \textbf{Sistema de navegación entre pantallas:} se ha usado el sistema \texttt{Navigator} de Flutter para la gestión de los cambios entre pantallas de la aplicación.
 
-        \item {Dependencias externas:}
+        \item \textbf{``Hot Reload'':} \cite{Hot_Reload} es una herramienta que permite visualizar los cambios en tiempo real sin tener que volver a ejecutar la aplicación para ver si se han aplicado los cambios.
+
+        \item \textbf{Paquetes externos usados:} Pub.dev es un repositorio extenso de paquetes en el que se definen aquellos paquetes que vamos a usar para el desarrollo del proyecto. Algunos de los paquetes más importantes que se han usado en el desarrollo han sido los siguientes \cite{Paquetes_Externos}:
+
         \begin{itemize}
-            \item \textbf{http:} Usado para realizar las peticiones contra la API.
-            \item {shared\_preferences:} Usado para guardar datos de la planta activa, como puede ser el nombre o la fecha de plantación, entre otras.
-            \item \textbf{intl:} Usado para el formateo de fechas.
-            \item \textbf{syncfusion\_flutter\_charts:} Usado para la visualización de las gráficas.
+            \item \texttt{http:} este paquete se define para poder usar las llamadas HTTP que se han usado para la comunicación con la API.
+        
+            \item \texttt{shared\_preferences:} este paquete se usa para guardar datos localmente, como por ejemplo el nombre de la planta o el día de creación de la misma.
+        
+            \item \texttt{intl:} este paquete se usa para la internacionalización de la aplicación y para el formateo de fechas y números en distintos idiomas.
+        
+            \item \texttt{syncfusion\_flutter\_charts:} este paquete se usa para poder generar gráficas avanzadas, para permitir a los usuarios poder visualizar el histórico de datos medidos por los sensores.
         \end{itemize}
+
     \end{itemize}
 
-    \item \textbf{Alternativa:} React Native es también un framework de creación de aplicaciones multiplataforma, pero está basado en JavaScript y React. Su arquitectura va a depender del puente entre el código JavaScript y el sistema nativo, por lo que esto puede hacer que afecte al rendimiento. Además, a diferencia de Flutter, no cuenta con un motor propio de renderizado, que haría que la aplicación fuera más fluida.
+    \item \textbf{Alternativa:} React Native \cite{React_Native} es también un framework de creación de aplicaciones multiplataforma, pero está basado en JavaScript y React. Su arquitectura va a depender del puente entre el código JavaScript y el sistema nativo, por lo que esto puede hacer que afecte al rendimiento. Además, a diferencia de Flutter, no cuenta con un motor propio de renderizado, que haría que la aplicación fuera más fluida.
 \end{itemize}
 
 \section{Backend:}
 \begin{itemize}
-    \item \textbf{Raspberry Pi:} empleada como servidor local para la recogida de datos de los sensores y guardados en una base de datos a la que se accede a través de una API.
-    Se usó esta opción en el anterior proyecto GreenInHouse por su bajo coste y consumo, su facilidad para la integración de sensores físicos y porque Linux es el mejor entorno de desarrollo.
+    \item \textbf{Raspberry Pi:} \cite{Raspberry_Pi} es un microordenador compacto de bajo coste desarrollado en el Reino Unido por la Fundación Raspberry Pi. Su uso es muy popular, sobre todo en ámbitos educativos, en proyectos de ingeniería y en domótica, entre otros, gracias a sus diferentes usos, su pequeño tamaño y la gran comunidad de soporte que tiene.
 
-    \item \textbf{Firebase:} hubiera sido una alternativa al ser un servidor en la nube pero se optó por tener los datos de forma local y acceder a ellos a través de la API reduciendo costes y teniendo el control total sobre el entorno y los datos.
+    En este proyecto, la Raspberry Pi ha tenido un papel clave, tanto como servidor local como recolector de los datos recogidos por los sensores en tiempo real y poniéndolos a disposición de la aplicación mediante el uso de la API.
+
+    Unos de los principales conceptos teóricos usados en el desarrollo de la aplicación relacionados con la Raspberry Pi son:
+
+    \begin{itemize}
+        \item \textbf{Comunicación mediante formato JSON:} todos los datos con los que se trabajan están en formato JSON (JavaScript Object Notation), ya que es un formato ligero y fácilmente parseable. Por tanto, al hacer las peticiones a la API consultando diferentes rutas, siempre se ha usado dicho formato tanto para crear datos en la base de datos como para modificarlos o para recogerlos para trabajar con ellos.
+
+        \item \textbf{Conectividad en red local:} para que la aplicación pueda tener conexión con la maceta es necesario que tanto el dispositivo como la maceta estén conectados a la misma red local. De esta manera:
+        \begin{itemize}
+            \item {Se evita el uso de servicios en nube, eliminando costes extra.}
+            \item {El manejo de datos se hace dentro de la red local por lo que es más seguro al no exponerlos a internet.}
+            \item {Se reducen las peticiones entre el cliente y el servidor por lo que las respuestas son más rápidas.}
+            \item {Se simplifica la configuración ya que no va a ser necesario abrir puertos ni instalar certificados SSL para conexiones externas.}
+        \end{itemize}
+
+        \item \textbf{Software desplegado en la Raspberry Pi:} la funcionalidad de la Raspberry Pi en este proyecto proviene del software desplegado en ella. Se desarrolló una API REST en el trabajo previo a éste, realizado por Oscar Valverde, ``GreenInHouse'', que es la encargada de la comunicación entre los sensores y la aplicación. 
+
+        Se accede a la API a través de diferentes ``endpoints'' expuestos de la base de datos. Se usa el formato \texttt{JSON} para la transferencia de datos en la comunicación entre la base de datos y la aplicación. Gracias a esto, se pueden realizar diferentes peticiones como creación, consulta, modificación y eliminación de datos.
+    \end{itemize}
+
+    \item \textbf{Firebase:} \cite{Firebase} hubiera sido una alternativa al ser un servidor en la nube pero se optó por tener los datos de forma local y acceder a ellos a través de la API reduciendo costes y teniendo el control total sobre el entorno y los datos.
+    
 \end{itemize}
 
 \section{Control de versiones y gestión de tareas}
@@ -90,14 +134,14 @@ Durante el desarrollo de este proyecto se han usado diferentes herramientas que 
 Para la buena gestión del código y de la documentación del proyecto, se ha usado Git como sistema de control de versiones junto con un repositorio para la documentación y otro para el código creados en GitHub. Aparte, se ha utilizado también la herramienta de Zube, una herramienta de gestión de proyectos la cual se integra con GitHub y permite organizar el trabajo con la creación de tarjetas como si fuera un Kanban.
 
 \begin{itemize}
-    \item \textbf{Git y GitHub:} han permitido llevar un control del desarrollo de la aplicación. Algunas de las ventajas han sido:
+    \item \textbf{Git y GitHub:} \cite{Git_Y_GitHub} han permitido llevar un control del desarrollo de la aplicación. Algunas de las ventajas han sido:
     \begin{itemize}
-        \item \textbf{Historial de los cambios:} Cada ``commit'' que se hace, queda registrado en GitHub por lo que se puede revisar los cambios hechos y hacer un seguimiento.
-        \item \textbf{Seguridad y respaldo en la nube:} GitHub actúa como un repositorio don de se van a almacenar todas las versiones del proyecto.
-        \item \textbf{Explicación de ``commits'':} Mediante los mensajes escritos al realizar cada ``commit'', se puede hacer un seguimiento de todas las decisiones tomadas.
+        \item \textbf{Historial de los cambios:} cada ``commit'' que se hace, queda registrado en GitHub por lo que se puede revisar los cambios hechos y hacer un seguimiento.
+        \item \textbf{Seguridad y respaldo en la nube:} GitHub actúa como un repositorio donde se van a almacenar todas las versiones del proyecto.
+        \item \textbf{Explicación de ``commits'':} mediante los mensajes escritos al realizar cada ``commit'', se puede hacer un seguimiento de todas las decisiones tomadas.
     \end{itemize}
 
-    \item \textbf{Zube:} Es una herramienta de gestión de proyectos que permite organizar las tareas usando un sistema de tarjetas (``issues''), donde cada tarjeta representa una de estas tareas a realizar. Estas tarjetas se van a definir en un ``sprint'' para llevar un mejor control en cada reunión. Al estar integrado con GitHub, estas modificaciones de creación de tarjetas o ``sprints'' se van a ver reflejadas en el repositorio vinculado, facilitando el seguimiento del desarrollo del proyecto. 
+    \item \textbf{Zube:} \cite{Zube} es una herramienta de gestión de proyectos que permite organizar las tareas usando un sistema de tarjetas (``issues''), donde cada tarjeta representa una de estas tareas a realizar. Estas tarjetas se van a definir en un ``sprint'' para llevar un mejor control en cada reunión. Al estar integrado con GitHub, estas modificaciones de creación de tarjetas o ``sprints'' se van a ver reflejadas en el repositorio vinculado, facilitando el seguimiento del desarrollo del proyecto. 
     
     Ventajas de Zube:
     \begin{itemize}
@@ -105,5 +149,37 @@ Para la buena gestión del código y de la documentación del proyecto, se ha us
         \item \textbf{Integración con GitHub:} Cada tarea creada en Zube va a estar vinculada a un ``commit'' del repositorio para poder llevar así un seguimiento del progreso.
     \end{itemize}
 
-    \item \textbf{Alternativas a Zube:} Existen algunas alternativas como Trello, Jira o GitLab Boards aunque Zube ha sido sin duda la mejor solución por su integración con GitHub y su sencillez a la hora de usarlo en un proyecto individual.
+    \item \textbf{Alternativas a Zube:} Existen algunas alternativas como Trello, Jira o GitLab Boards, aunque Zube ha sido, sin duda, la mejor solución por su integración con GitHub y su sencillez a la hora de usarlo en un proyecto individual.
 \end{itemize}
+
+
+\section{Analizador de Código}
+
+Durante el desarrollo de la aplicación, se ha usado una herramienta para ver la calidad del código y poder detectar errores y solucionarlos.
+
+\begin{itemize}
+    \item \textbf{Codacy:} \cite{Codacy} es una plataforma de análisis de código que permite detectar automáticamente errores comunes, vulnerabilidades y malas prácticas en múltiples lenguajes de programación, entre ellos Dart.
+
+    En la figura \ref{Codacy} se puede ver esta herramienta aplicada al proyecto GreenInHouse.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=1\linewidth]{img/Codacy.png}
+        \caption{Codacy aplicado a GreenInHouse 2.0}
+        \label{Codacy}
+    \end{figure}
+
+    \item \textbf{Herramienta alternativa:} SonarQube \cite{SonarQube} es una plataforma más robusta y personalizable la cual permite poder analizar el código tanto de forma local, como en servidores empresariales. Al contrario que Codacy requiere de instalación y configuración inicial. 
+\end{itemize}
+
+
+
+
+
+
+
+
+
+
+
+
